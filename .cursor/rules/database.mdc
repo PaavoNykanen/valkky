@@ -1,0 +1,34 @@
+---
+description: Rules when working on databases
+alwaysApply: false
+---
+# Välkky — Database Rules
+
+## Firestore client
+Server-side: always use lib/firebase-admin.ts
+Never import firebase-admin in client components or browser code.
+
+## Collections and paths
+users/{uid}
+users/{uid}/accounting_points/{apId}
+users/{uid}/accounting_points/{apId}/messages/{messageId}
+users/{uid}/accounting_points/{apId}/recommendations/{date}
+cache/spot_prices
+cache/weather/{citySlug}
+cache/spot_history
+
+## Data access patterns
+Always scope reads/writes to the authenticated user's UID.
+Use FieldValue.increment() for token counters — never read-modify-write.
+For pagination use cursor-based pattern with startAfter().
+Batch concurrent accounting point operations in chunks of 10.
+
+## Cache documents
+Check fetched_at before external API calls.
+Spot prices: use cache if fetched today after 13:00 EET.
+Weather: use cache if fetched_at is within 3 hours.
+Cache writes are server-only — Firestore rules block client writes.
+
+## Types
+All Firestore documents must have a corresponding TypeScript type
+in lib/types/index.ts. Never write untyped data to Firestore.

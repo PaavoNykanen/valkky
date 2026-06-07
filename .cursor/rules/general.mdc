@@ -1,0 +1,33 @@
+---
+alwaysApply: true
+---
+# Välkky — General Rules
+
+## Project
+This is Välkky, a Finnish household energy assistant. AI-powered app
+that gives electricity consumption recommendations based on Nord Pool
+spot prices, FMI weather data, and user household profiles.
+
+## Stack
+- Next.js 14+ App Router, TypeScript strict mode
+- Firestore (NoSQL), Firebase Auth
+- Anthropic API (Claude Sonnet for chat, Claude Haiku for nightly job)
+- Google Cloud Run for hosting
+- Tailwind CSS for styling
+
+## Code style
+- Always use TypeScript, never plain JS
+- Prefer async/await over .then()
+- Always handle errors explicitly — no silent catches
+- Use named exports, not default exports for utilities and hooks
+- Keep files under 200 lines — split into smaller modules if needed
+
+## Architecture decisions
+Before making non-obvious decisions, check DECISIONS.md in the
+project root. Follow existing patterns unless there is a clear reason
+to deviate. If you deviate, note it in DECISIONS.md.
+
+## Environment variables
+Never hardcode secrets or API keys. Always use process.env.
+Server-side variables: no NEXT_PUBLIC_ prefix.
+Client-side variables: must use NEXT_PUBLIC_ prefix.

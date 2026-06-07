@@ -1,0 +1,37 @@
+---
+description: Backend rules
+alwaysApply: false
+---
+# Välkky — Backend Rules
+
+## API routes
+All API routes live in app/api/
+Every route must verify Firebase Auth token as first step using
+the middleware in lib/middleware.ts — no exceptions.
+Return consistent error shapes: { error: string, code: string }
+
+## Claude / Anthropic
+Import client from lib/anthropic.ts — never instantiate directly.
+Chat endpoint uses claude-sonnet-4-5 with streaming.
+Nightly job uses claude-haiku-4-5-20251001 without streaming.
+Always record token usage after every Claude call.
+Always check token limits before every Claude call.
+System prompt is always built via lib/prompts/system.ts or
+lib/prompts/onboarding.ts — never inline in route files.
+
+## Tool calling
+All Claude tool definitions live in lib/tools/profileTools.ts.
+All tool call payloads must be validated with Zod before any
+Firestore write. Schemas live in lib/validators/profileValidator.ts.
+Always verify accounting point ownership before any mutation.
+
+## Security
+Sanitize and cap user input at 2000 chars before passing to Claude.
+Enforce 5 accounting point limit server-side in tool call handler.
+Rate limit chat endpoint: 20 requests per minute per user.
+Never trust client-provided user IDs — always derive from auth token.
+
+## Error handling
+Log errors with enough context to debug (user id, accounting point id,
+operation). Never expose internal error details to the client.
+Nightly job: log errors per user/accounting point, always continue.

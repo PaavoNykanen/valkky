@@ -1,0 +1,37 @@
+---
+description: Frontend rules
+alwaysApply: false
+---
+# Välkky — Frontend Rules
+
+## Component library
+Always use shadcn/ui for UI primitives. Before creating a custom
+component check if shadcn has one that fits.
+Import from @/components/ui/ for shadcn components.
+
+## Component structure
+- Generic reusable components: components/ui/
+- Feature components: components/chat/, components/dashboard/ etc.
+- App shell / nav: components/layout/
+- Pages only assemble components, minimal logic in page.tsx files
+
+## Styling
+- Tailwind utility classes only, no inline styles, no CSS modules
+- Use shadcn CSS variables for colours — do not hardcode hex values
+- Mobile-first — design for 390px width first, then desktop
+
+## Charts
+Use Recharts via shadcn chart component for all data visualisation.
+The spot price chart should use bar chart with green/yellow/red
+colour coding based on price thresholds defined in lib/constants.ts
+
+## Data fetching
+Use React Server Components for initial page data where possible.
+Use client-side fetch only for streaming (chat) and user interactions.
+Never fetch from external APIs directly in components — always go
+through our own API routes.
+
+## Auth
+Use the Firebase client from lib/firebase-client.ts.
+Never access Firestore directly from the browser — always via API routes.
+Protect pages by checking auth state from Firebase Auth context.

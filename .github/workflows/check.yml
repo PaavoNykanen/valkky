@@ -1,0 +1,15 @@
+# Runs lint and typecheck/build on pull requests to keep main healthy.
+
+name: Check
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Install deps, run lint, run build — to be wired when scripts exist.
+      - run: echo "TODO: pnpm install --frozen-lockfile && pnpm lint && pnpm build"

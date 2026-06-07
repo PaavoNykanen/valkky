@@ -1,0 +1,15 @@
+# Deploys the Next.js app to Google Cloud Run when main is updated.
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Build container / deploy Cloud Run — to be wired with gcloud + secrets.
+      - run: echo "TODO: build and deploy to Cloud Run"
